@@ -1,20 +1,20 @@
 {
   "format_version": "0.2.0",
-  "report_id": "e121ad6e-8c5a-415f-a816-beac7ba90221",
-  "generated_at": "2026-08-13T02:47:58.069Z",
+  "report_id": "4f84d842-fd8e-4b56-928e-aa41b41b9827",
+  "generated_at": "2026-12-12T09:34:33.518Z",
   "subject": {
     "server_name": "io.github.upstash/context7",
     "publisher_claim": "@upstash",
     "artifact": {
       "ecosystem": "npm",
       "package": "@upstash/context7-mcp",
-      "version": "4.0.2",
-      "sha256": "da9f9793678aa332cd9a74a9f118c638764ac69c34e95c1d139e7e7c15903071",
-      "download_url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.0.2.tgz",
-      "registry_metadata_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/4.0.2",
-      "acquired_at": "2026-08-13T02:47:58.023Z",
-      "registry_metadata_sha256": "bf5576abc7963a0d059602a50861e8f47c2e4da4b8094ade3d32675d50d4ab6d",
-      "integrity_claim": "sha512-PdNL3hFK7tFe4oDzTa10nH8M+Ue82ShZXrsKnY0OY29TXhazeb9qZp2B/BwrxHfKua3ywu7FlqQ8HG6uyQHdaw==",
+      "version": "4.9.9",
+      "sha256": "292f154d390ac390390de5d4c4a26bc58134c5bcfcc3d68cd551f9564b8edd5d",
+      "download_url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.9.tgz",
+      "registry_metadata_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/4.9.9",
+      "acquired_at": "2026-12-12T09:34:33.440Z",
+      "registry_metadata_sha256": "4f23d6c51f829cd49ad6cc955895dee7b6668787b68725bb1663761f69cbcb3c",
+      "integrity_claim": "sha512-K7UuQbXzoZpYj1DXjmFjJEaQGuuRSIIKeKqc60XjCibMzlPCgTVV5yZNGKQrlpEWWwaaBHxmAXVt3eMIO9byhQ==",
       "integrity_verified": true
     }
   },
@@ -22,7 +22,7 @@
     "engine": {
       "name": "sentinel",
       "version": "0.2.0",
-      "build_sha256": "76ecfa3e5785d89b34d6618b32c84c01f0e40666b3541871cc874aba61200160"
+      "build_sha256": "ed6f4bcb8c0ad7e6ef63f07a0aad92e382379bd04f02a53fb9eb8688f38a1eb9"
     },
     "protocol_profile": {
       "id": "mcp-2026-07-28",
@@ -50,14 +50,14 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "5b4d4d98eece9eb76dc6b178da4869a78ed77d8e7968b8d2bf4af68bf52afaec",
+          "sha256": "993ade8d3bcb03bda8a3098c916e0644500d0af90fb956015c7a36192af7b14b",
           "artifact_path": "package/package.json",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
         "name": "@upstash/context7-mcp",
-        "version": "4.0.2",
+        "version": "4.9.9",
         "mcpName": "io.github.upstash/context7",
         "description": "MCP server for Context7",
         "bin": {
@@ -65,6 +65,7 @@
         },
         "scripts": {
           "build": "tsc && chmod 755 dist/index.js",
+          "build:skill": "node scripts/build-skill.mjs",
           "test": "pnpm exec vitest run",
           "typecheck": "tsc --noEmit",
           "lint": "eslint .",
@@ -73,7 +74,8 @@
           "format:check": "prettier --check .",
           "dev": "tsc --watch",
           "start": "node dist/index.js --transport http",
-          "pack-mcpb": "pnpm install && pnpm run build && rm -rf node_modules && pnpm install --prod && cp mcpb/manifest.json manifest.json && cp mcpb/.mcpbignore .mcpbignore && cp ../../public/icon.png icon.png && mcpb validate manifest.json && mcpb pack . mcpb/context7.mcpb && rm manifest.json .mcpbignore icon.png && pnpm install"
+          "build:mcpb": "esbuild src/index.ts --bundle --platform=node --target=node20 --format=esm --outfile=mcpb/stage/server/dist/index.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+          "pack-mcpb": "rm -rf mcpb/stage && pnpm run build:mcpb && cp package.json mcpb/stage/package.json && cp mcpb/manifest.json mcpb/stage/manifest.json && cp ../../public/icon.png mcpb/stage/icon.png && mcpb validate mcpb/stage/manifest.json && mcpb pack mcpb/stage mcpb/context7.mcpb && rm -rf mcpb/stage"
         },
         "engines": {
           "node": ">=20.18.1"
@@ -86,25 +88,37 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "da9f9793678aa332cd9a74a9f118c638764ac69c34e95c1d139e7e7c15903071",
+          "sha256": "292f154d390ac390390de5d4c4a26bc58134c5bcfcc3d68cd551f9564b8edd5d",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
-        "entry_count": 12,
-        "regular_file_bytes": 95465,
+        "entry_count": 46,
+        "regular_file_bytes": 363707,
         "entries": [
           {
             "path": "package/dist/index.js",
             "type": "file",
-            "size": 23398,
-            "sha256": "42af5458441535244927719f23484416b77bd89d81189bf4af0ef5395ae14d26"
+            "size": 40405,
+            "sha256": "21cc9b2371ab775266f6b579eb891866782a20e743aef8d33dd8e6cdee20d254"
           },
           {
             "path": "package/dist/lib/api.js",
             "type": "file",
-            "size": 6337,
-            "sha256": "b40f4e35d756332fd12b930e037c20339552233fba1c12c872ecb98ac945cc74"
+            "size": 29325,
+            "sha256": "f6846c6a8c990fdea509c6fb4d1830daa230763f1bf06cb762287d556c1cf98d"
+          },
+          {
+            "path": "package/dist/lib/app-sync.js",
+            "type": "file",
+            "size": 1159,
+            "sha256": "204162041221b3df33b0fea65d8a614529573ff78c3c19840cd293628a687d53"
+          },
+          {
+            "path": "package/dist/lib/auth-lifecycle-telemetry.js",
+            "type": "file",
+            "size": 1443,
+            "sha256": "bff6d13617501eb161378cc4c11f54287c60a555f59dd2d09bce1f56fbae8281"
           },
           {
             "path": "package/dist/lib/auth/auth-prompt.js",
@@ -113,40 +127,232 @@
             "sha256": "9d6ef90e4a7cb750b6502dba7eb1ba4bd7236379d724bbd164ef70982e696460"
           },
           {
-            "path": "package/dist/lib/client-ip.js",
+            "path": "package/dist/lib/code-task.js",
             "type": "file",
-            "size": 2056,
-            "sha256": "88d8680311e6cde15208defc019ed4a75a7e2df690e89a588ef4786cd551003f"
+            "size": 7920,
+            "sha256": "37f5f253232f8a88a91b24e345514ca581c77bde6f99e3c2e3e5282a709e2e49"
+          },
+          {
+            "path": "package/dist/lib/code-tools.js",
+            "type": "file",
+            "size": 23409,
+            "sha256": "f24b2225da66e912098f4af2f7cf5c639a1dce3c52a7d36b9a75bf95d1b57b2a"
           },
           {
             "path": "package/dist/lib/constants.js",
             "type": "file",
-            "size": 1063,
-            "sha256": "8d6aca5875a6b2b7f0181ce5907e98e611d5c177439a8eb56250147ae2760c32"
+            "size": 4011,
+            "sha256": "5bd71d6e11ec1ac7f0efbdc285b73f978804b0db8517e20274c86482c03dfa1a"
+          },
+          {
+            "path": "package/dist/lib/credential-owner.js",
+            "type": "file",
+            "size": 911,
+            "sha256": "6b115182f9d6bfa1dad44c5dd4cac35c15555ba932b411e81bb550c95eed289b"
           },
           {
             "path": "package/dist/lib/encryption.js",
             "type": "file",
-            "size": 2057,
-            "sha256": "900e8581677754570dc1874cc05f20033e62c5b66f178a47f307a87eb720e083"
+            "size": 5375,
+            "sha256": "0d294da02ffc69dea3c4ee7c557cf1800f799bf8b7b1436fd67522647b0b0829"
+          },
+          {
+            "path": "package/dist/lib/experimental-tools-snapshot.js",
+            "type": "file",
+            "size": 2039,
+            "sha256": "8198507d0a85abb61218d52fad22518844f3ebc0889ad7a11988a3113b986de9"
+          },
+          {
+            "path": "package/dist/lib/experimental-tools.js",
+            "type": "file",
+            "size": 7365,
+            "sha256": "bbc3a1c9a3549287ad61d2eba6544b136b1de7e096a9289b331ee08cf628015a"
+          },
+          {
+            "path": "package/dist/lib/instructions-experiment.js",
+            "type": "file",
+            "size": 18686,
+            "sha256": "fa00b245df9dbf6d9aa7775bc422d246ce3f56c4c08259993e1d1f6c145772f3"
+          },
+          {
+            "path": "package/dist/lib/json-rpc.js",
+            "type": "file",
+            "size": 645,
+            "sha256": "d1a27b57158759c9b5217dcfea6f38d614f414784341a2b221f64a4f37378464"
           },
           {
             "path": "package/dist/lib/jwt.js",
             "type": "file",
-            "size": 3772,
-            "sha256": "13f647d686ba9ad5c108ab1e382adc3e3dcf97eed8c4844bde846d4845caf2e5"
+            "size": 9224,
+            "sha256": "3791f684b7338c6e8ed2eb0686157d20808bf358b84cc71df6015d413e79a323"
           },
           {
-            "path": "package/dist/lib/types.js",
+            "path": "package/dist/lib/log-throttle.js",
+            "type": "file",
+            "size": 958,
+            "sha256": "0b13ffb116df5f16fcae1d1a09177ace4528272d366086996a728b4a239c5522"
+          },
+          {
+            "path": "package/dist/lib/mcp-body-error-handler.js",
+            "type": "file",
+            "size": 1276,
+            "sha256": "c7f9fdea91bbab6c88789de35a34a962b3d4e8bd914f7719e64cbcc1bbbad7d0"
+          },
+          {
+            "path": "package/dist/lib/mcp-http-auth.js",
+            "type": "file",
+            "size": 8164,
+            "sha256": "d64eba6d52957a0851db338e919da276af44a0ec4699da06a1e8e1d23f937aa7"
+          },
+          {
+            "path": "package/dist/lib/mcp-operation-scope.js",
+            "type": "file",
+            "size": 663,
+            "sha256": "95a052c450d0c9ea2d6673d6ceebf60defd57e9d4d236b0aa623640f55f3ac41"
+          },
+          {
+            "path": "package/dist/lib/mcp-route.js",
+            "type": "file",
+            "size": 201,
+            "sha256": "7cd0ea2c309601c18a8fac5a2082bb3bafe7181d9db38e30b0dc7205feb3d487"
+          },
+          {
+            "path": "package/dist/lib/mcp-subscription-telemetry.js",
+            "type": "file",
+            "size": 19329,
+            "sha256": "ca2e94ee248cec99cde0b77c00ec39d9dfbec9a3714fcfd93cf2ef972c284a51"
+          },
+          {
+            "path": "package/dist/lib/mcp-telemetry.js",
+            "type": "file",
+            "size": 23875,
+            "sha256": "09ed42dcd7f2cc9fb5e2235ea9b127c94214ad2f5090203f49031e9f55e22f03"
+          },
+          {
+            "path": "package/dist/lib/oauth-audience.js",
+            "type": "file",
+            "size": 5148,
+            "sha256": "f965cf288d7d85520870884b3c3f448979e0bf00b1dcf6868edcc15811b00810"
+          },
+          {
+            "path": "package/dist/lib/oauth-token-validation.js",
+            "type": "file",
+            "size": 6593,
+            "sha256": "6c14bb0ad61580de19b1a5076f792628776cced6832bac27ddb6307b311e7b54"
+          },
+          {
+            "path": "package/dist/lib/process-shutdown.js",
+            "type": "file",
+            "size": 2077,
+            "sha256": "59688a21a4b5b3ba548b01a381dc9ad622c80937079f390c74e84a663d84fb43"
+          },
+          {
+            "path": "package/dist/lib/server-instructions.js",
+            "type": "file",
+            "size": 5163,
+            "sha256": "57528e171d0cb62d6d217e1c0fbf4fccf1d8110ab593a7b05b949df03c89a298"
+          },
+          {
+            "path": "package/dist/lib/skill-md.js",
+            "type": "file",
+            "size": 3179,
+            "sha256": "b1c61fba166c89e5aec4e04a2567c9cd247f83c6f2e9499ac51983bf5d5c9bd3"
+          },
+          {
+            "path": "package/dist/lib/skill-uri.js",
+            "type": "file",
+            "size": 901,
+            "sha256": "17b485b573a47331689a70e53b1c58165c152e49b25452d486d4d74d8f204b6a"
+          },
+          {
+            "path": "package/dist/lib/skills.js",
+            "type": "file",
+            "size": 10108,
+            "sha256": "f413aa1e746bde16b3a34c3fd361f620898ea3b4b687f5a032df8552a894d835"
+          },
+          {
+            "path": "package/dist/lib/snapshot-poller.js",
+            "type": "file",
+            "size": 5481,
+            "sha256": "9c41f0d7ce798eb662df50094c7c18f31d7f2a9a4bebc841ede8a8212bc92b57"
+          },
+          {
+            "path": "package/dist/lib/team-skills-snapshot.js",
+            "type": "file",
+            "size": 11028,
+            "sha256": "15ef7f118ac29df32295621f09f5f6a611883974fffc0bee677fc8532d137261"
+          },
+          {
+            "path": "package/dist/lib/team-skills-usage.js",
+            "type": "file",
+            "size": 5205,
+            "sha256": "c108ac29a0b93af8998e30e02249203bf16e408fc6b7d3ad6fde972e82617d73"
+          },
+          {
+            "path": "package/dist/lib/telemetry-config.js",
+            "type": "file",
+            "size": 535,
+            "sha256": "c1d4f2346fd3e7e911dbbe15c3de531f37dea0b570c3ec4a0f55a86856fa5e87"
+          },
+          {
+            "path": "package/dist/lib/telemetry-contracts.js",
             "type": "file",
             "size": 11,
             "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
           },
           {
+            "path": "package/dist/lib/telemetry-provider.js",
+            "type": "file",
+            "size": 3455,
+            "sha256": "7e5b740b3b266fea10f0cfcb2379bbf8e8b5ba0a161fe9b17fb7b86cd9129df5"
+          },
+          {
+            "path": "package/dist/lib/telemetry-runtime.js",
+            "type": "file",
+            "size": 2991,
+            "sha256": "5665a96230300e22c7b20268238d3001a98002e8b22f74f34b5f5d4fe05898eb"
+          },
+          {
+            "path": "package/dist/lib/telemetry.js",
+            "type": "file",
+            "size": 10723,
+            "sha256": "324e0460b0658798fe756dd9c1f61b1f323d85704b9217f5f7d84417a3d7a3ee"
+          },
+          {
+            "path": "package/dist/lib/tool-args.js",
+            "type": "file",
+            "size": 1272,
+            "sha256": "ca909763ba35e7269dc549c0a94c452501100a860354eae6d86f9f72b8ca288f"
+          },
+          {
+            "path": "package/dist/lib/tool-descriptions.js",
+            "type": "file",
+            "size": 3084,
+            "sha256": "66e4d603bd531979f4fd06c10543d77fc6a19e6e02e8c8ef9efe532d34704367"
+          },
+          {
+            "path": "package/dist/lib/tool-names.js",
+            "type": "file",
+            "size": 2464,
+            "sha256": "7f6e5f9d89d32558e71a05f5506563322644620328c266c66066bbd819346d7b"
+          },
+          {
+            "path": "package/dist/lib/types.js",
+            "type": "file",
+            "size": 200,
+            "sha256": "4117bf5f45af112ca16590e1208aad794cd3a76acec88296a153fbcbe777a16d"
+          },
+          {
             "path": "package/dist/lib/utils.js",
             "type": "file",
-            "size": 3942,
-            "sha256": "edeb5a9e74a8e4c81e6072b4830c31d050c5bca2045aa6b84c140778d8c0dd77"
+            "size": 5498,
+            "sha256": "c2016044751aa5efebc928bfb318019c09103f47b53778a259b705cb39bcf083"
+          },
+          {
+            "path": "package/dist/lib/vercelMarketplaceJwt.js",
+            "type": "file",
+            "size": 1925,
+            "sha256": "a26a5e5e88de60ff3ac9b00c7726a4bfdb26417e89386f4968b7236998841063"
           },
           {
             "path": "package/LICENSE",
@@ -157,14 +363,14 @@
           {
             "path": "package/package.json",
             "type": "file",
-            "size": 1876,
-            "sha256": "5b4d4d98eece9eb76dc6b178da4869a78ed77d8e7968b8d2bf4af68bf52afaec"
+            "size": 2560,
+            "sha256": "993ade8d3bcb03bda8a3098c916e0644500d0af90fb956015c7a36192af7b14b"
           },
           {
             "path": "package/README.md",
             "type": "file",
-            "size": 45712,
-            "sha256": "51aa47eba44abd6998823221f3ecb132ad8e40fc38e72a236835aea93c88c550"
+            "size": 62482,
+            "sha256": "9c1c280ac73521061143e12c8e13f739f7ac93ea94f2da61f89ef654f03a97f7"
           }
         ]
       }
@@ -175,16 +381,16 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "bf5576abc7963a0d059602a50861e8f47c2e4da4b8094ade3d32675d50d4ab6d",
+          "sha256": "4f23d6c51f829cd49ad6cc955895dee7b6668787b68725bb1663761f69cbcb3c",
           "capture_kind": "registry_metadata"
         }
       ],
       "data": {
-        "metadata_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/4.0.2",
+        "metadata_url": "https://registry.npmjs.org/%40upstash%2Fcontext7-mcp/4.9.9",
         "requested_package": "@upstash/context7-mcp",
-        "requested_version": "4.0.2",
-        "tarball_url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.0.2.tgz",
-        "integrity_claim": "sha512-PdNL3hFK7tFe4oDzTa10nH8M+Ue82ShZXrsKnY0OY29TXhazeb9qZp2B/BwrxHfKua3ywu7FlqQ8HG6uyQHdaw==",
+        "requested_version": "4.9.9",
+        "tarball_url": "https://registry.npmjs.org/@upstash/context7-mcp/-/context7-mcp-4.9.9.tgz",
+        "integrity_claim": "sha512-K7UuQbXzoZpYj1DXjmFjJEaQGuuRSIIKeKqc60XjCibMzlPCgTVV5yZNGKQrlpEWWwaaBHxmAXVt3eMIO9byhQ==",
         "integrity_verified": true
       }
     },
@@ -194,36 +400,41 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "5b4d4d98eece9eb76dc6b178da4869a78ed77d8e7968b8d2bf4af68bf52afaec",
+          "sha256": "993ade8d3bcb03bda8a3098c916e0644500d0af90fb956015c7a36192af7b14b",
           "artifact_path": "package/package.json",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
         "dependencies": {
-          "@modelcontextprotocol/node": "2.0.0",
-          "@modelcontextprotocol/server": "2.0.0",
+          "@modelcontextprotocol/node": "2.1.2",
+          "@modelcontextprotocol/server": "2.4.0",
+          "@opentelemetry/api": "^1.9.1",
+          "@opentelemetry/exporter-prometheus": "^0.222.0",
+          "@opentelemetry/instrumentation-runtime-node": "^0.35.0",
+          "@opentelemetry/resources": "^2.11.0",
+          "@opentelemetry/sdk-metrics": "^2.11.0",
           "@types/express": "^5.0.4",
           "commander": "^13.1.0",
           "express": "^5.1.0",
-          "jose": "^6.2.3",
-          "undici": "^7.0.0",
-          "zod": "^4.4.3"
+          "jose": "^6.2.12",
+          "undici": "^7.30.0",
+          "zod": "^4.6.5"
         }
       }
     },
     {
-      "id": "observation:network-api-b63cd636512f0b3d",
+      "id": "observation:network-api-d112a5c5be0a9e8b",
       "kind": "code_indicator",
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "b40f4e35d756332fd12b930e037c20339552233fba1c12c872ecb98ac945cc74",
+          "sha256": "f6846c6a8c990fdea509c6fb4d1830daa230763f1bf06cb762287d556c1cf98d",
           "artifact_path": "package/dist/lib/api.js",
           "capture_kind": "artifact_file",
           "byte_range": [
-            4155,
-            4161
+            5539,
+            5545
           ]
         }
       ],
@@ -233,17 +444,17 @@
       }
     },
     {
-      "id": "observation:network-api-eb8a56f7be916a5e",
+      "id": "observation:network-api-4b0744a06a1b6753",
       "kind": "code_indicator",
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "42af5458441535244927719f23484416b77bd89d81189bf4af0ef5395ae14d26",
+          "sha256": "21cc9b2371ab775266f6b579eb891866782a20e743aef8d33dd8e6cdee20d254",
           "artifact_path": "package/dist/index.js",
           "capture_kind": "artifact_file",
           "byte_range": [
-            19790,
-            19796
+            32809,
+            32815
           ]
         }
       ],
@@ -253,17 +464,97 @@
       }
     },
     {
-      "id": "observation:network-api-1d7c277b867e6664",
+      "id": "observation:network-api-d0739efd14deeb20",
       "kind": "code_indicator",
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "13f647d686ba9ad5c108ab1e382adc3e3dcf97eed8c4844bde846d4845caf2e5",
+          "sha256": "fa00b245df9dbf6d9aa7775bc422d246ce3f56c4c08259993e1d1f6c145772f3",
+          "artifact_path": "package/dist/lib/instructions-experiment.js",
+          "capture_kind": "artifact_file",
+          "byte_range": [
+            5680,
+            5686
+          ]
+        }
+      ],
+      "data": {
+        "indicator": "network-api",
+        "description": "Source references a network API."
+      }
+    },
+    {
+      "id": "observation:network-api-baeb93e40904364a",
+      "kind": "code_indicator",
+      "coverage": "inferred",
+      "evidence": [
+        {
+          "sha256": "3791f684b7338c6e8ed2eb0686157d20808bf358b84cc71df6015d413e79a323",
           "artifact_path": "package/dist/lib/jwt.js",
           "capture_kind": "artifact_file",
           "byte_range": [
-            1057,
-            1063
+            2169,
+            2175
+          ]
+        }
+      ],
+      "data": {
+        "indicator": "network-api",
+        "description": "Source references a network API."
+      }
+    },
+    {
+      "id": "observation:network-api-eb69e6be9e1d0866",
+      "kind": "code_indicator",
+      "coverage": "inferred",
+      "evidence": [
+        {
+          "sha256": "ca2e94ee248cec99cde0b77c00ec39d9dfbec9a3714fcfd93cf2ef972c284a51",
+          "artifact_path": "package/dist/lib/mcp-subscription-telemetry.js",
+          "capture_kind": "artifact_file",
+          "byte_range": [
+            16476,
+            16482
+          ]
+        }
+      ],
+      "data": {
+        "indicator": "network-api",
+        "description": "Source references a network API."
+      }
+    },
+    {
+      "id": "observation:network-api-576f98d019f8fc5d",
+      "kind": "code_indicator",
+      "coverage": "inferred",
+      "evidence": [
+        {
+          "sha256": "6c14bb0ad61580de19b1a5076f792628776cced6832bac27ddb6307b311e7b54",
+          "artifact_path": "package/dist/lib/oauth-token-validation.js",
+          "capture_kind": "artifact_file",
+          "byte_range": [
+            3104,
+            3110
+          ]
+        }
+      ],
+      "data": {
+        "indicator": "network-api",
+        "description": "Source references a network API."
+      }
+    },
+    {
+      "id": "observation:network-api-3dbbdedbb61ff5fa",
+      "kind": "code_indicator",
+      "coverage": "inferred",
+      "evidence": [
+        {
+          "sha256": "9c41f0d7ce798eb662df50094c7c18f31d7f2a9a4bebc841ede8a8212bc92b57",
+          "artifact_path": "package/dist/lib/snapshot-poller.js",
+          "capture_kind": "artifact_file",
+          "byte_range": [
+            2290,
+            2296
           ]
         }
       ],
@@ -278,53 +569,62 @@
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "da9f9793678aa332cd9a74a9f118c638764ac69c34e95c1d139e7e7c15903071",
+          "sha256": "292f154d390ac390390de5d4c4a26bc58134c5bcfcc3d68cd551f9564b8edd5d",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
         "extraction": "static_source_analysis",
-        "complete": true,
-        "incompleteness": [],
+        "complete": false,
+        "incompleteness": [
+          "registration_name_not_static"
+        ],
         "scanned_files": [
           "package/dist/index.js",
           "package/dist/lib/api.js",
+          "package/dist/lib/app-sync.js",
+          "package/dist/lib/auth-lifecycle-telemetry.js",
           "package/dist/lib/auth/auth-prompt.js",
-          "package/dist/lib/client-ip.js",
+          "package/dist/lib/code-task.js",
+          "package/dist/lib/code-tools.js",
           "package/dist/lib/constants.js",
+          "package/dist/lib/credential-owner.js",
           "package/dist/lib/encryption.js",
+          "package/dist/lib/experimental-tools-snapshot.js",
+          "package/dist/lib/experimental-tools.js",
+          "package/dist/lib/instructions-experiment.js",
+          "package/dist/lib/json-rpc.js",
           "package/dist/lib/jwt.js",
+          "package/dist/lib/log-throttle.js",
+          "package/dist/lib/mcp-body-error-handler.js",
+          "package/dist/lib/mcp-http-auth.js",
+          "package/dist/lib/mcp-operation-scope.js",
+          "package/dist/lib/mcp-route.js",
+          "package/dist/lib/mcp-subscription-telemetry.js",
+          "package/dist/lib/mcp-telemetry.js",
+          "package/dist/lib/oauth-audience.js",
+          "package/dist/lib/oauth-token-validation.js",
+          "package/dist/lib/process-shutdown.js",
+          "package/dist/lib/server-instructions.js",
+          "package/dist/lib/skill-md.js",
+          "package/dist/lib/skill-uri.js",
+          "package/dist/lib/skills.js",
+          "package/dist/lib/snapshot-poller.js",
+          "package/dist/lib/team-skills-snapshot.js",
+          "package/dist/lib/team-skills-usage.js",
+          "package/dist/lib/telemetry-config.js",
+          "package/dist/lib/telemetry-contracts.js",
+          "package/dist/lib/telemetry-provider.js",
+          "package/dist/lib/telemetry-runtime.js",
+          "package/dist/lib/telemetry.js",
+          "package/dist/lib/tool-args.js",
+          "package/dist/lib/tool-descriptions.js",
+          "package/dist/lib/tool-names.js",
           "package/dist/lib/types.js",
-          "package/dist/lib/utils.js"
+          "package/dist/lib/utils.js",
+          "package/dist/lib/vercelMarketplaceJwt.js"
         ],
-        "tools": [
-          {
-            "name": "query-docs",
-            "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
-            "byte_range": [
-              10099,
-              12467
-            ],
-            "description_sha256": "0ad4a5e4f24c62473be1e3dca954fbd685b3c10af757550bf525b52bf0134327",
-            "description_repr": "string_literal",
-            "input_schema_sha256": "e1f907f9bc34e8e5674a9cc34668ae715c784adc16498d947b02ab63d76477b6",
-            "input_schema_repr": "source_text"
-          },
-          {
-            "name": "resolve-library-id",
-            "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
-            "byte_range": [
-              6003,
-              10093
-            ],
-            "description_sha256": "6d85cad96641caacff07e8c20523a1455fa5f89f776681ca9f81dcda58b0468d",
-            "description_repr": "string_literal",
-            "input_schema_sha256": "bfbf196f629386c923d46f1f7929f1c29ea702c2c4c8364ece2b9998af08861a",
-            "input_schema_repr": "source_text"
-          }
-        ]
+        "tools": []
       }
     }
   ],
@@ -341,6 +641,10 @@
     {
       "code": "semantic_analysis_not_run",
       "summary": "No semantic model analysis was run."
+    },
+    {
+      "code": "static_tool_extraction_incomplete",
+      "summary": "The declared tool surface could not be fully resolved from source (registration_name_not_static). Treat the inventory as a lower bound, not a complete list."
     }
   ]
 }
