@@ -1,20 +1,20 @@
 {
   "format_version": "0.2.0",
-  "report_id": "16c8eea2-f74f-409a-a4a2-fc9a4fcdb530",
-  "generated_at": "2026-08-09T06:08:00.173Z",
+  "report_id": "db7abed3-48b8-46eb-90fc-245ba95703d5",
+  "generated_at": "2026-12-19T17:05:22.543Z",
   "subject": {
     "server_name": "io.github.modelcontextprotocol/server-filesystem",
     "publisher_claim": "@modelcontextprotocol",
     "artifact": {
       "ecosystem": "npm",
       "package": "@modelcontextprotocol/server-filesystem",
-      "version": "2026.7.10",
-      "sha256": "c17c1da371c8089cff2206cce3001194d8276bae2b5ac1e2b425b6612068e3ba",
-      "download_url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2026.7.10.tgz",
-      "registry_metadata_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem/2026.7.10",
-      "acquired_at": "2026-08-09T06:08:00.111Z",
-      "registry_metadata_sha256": "8a015aa91b18d86178c19d679fe20de37e0467d41c0e2e9d01fa2b38ff9ed2d4",
-      "integrity_claim": "sha512-Mmjg4anFBD5OzbPnGJOA0jPPN8645ERhQk38HQLpSenx1ox9bfdPkmAzUnNjeQtqQGFLtKe13J20RtLBmUKMZA==",
+      "version": "2.5.0",
+      "sha256": "09d892ffaffba5e8ad1508b9294802e2a48471fbb2a2249bd139f1cd98e48366",
+      "download_url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.5.0.tgz",
+      "registry_metadata_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem/2.5.0",
+      "acquired_at": "2026-12-19T17:05:22.458Z",
+      "registry_metadata_sha256": "1a5af34ffa4dbc3d20617e61170e022d68b97037de1d203f760be7af6d470fbb",
+      "integrity_claim": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
       "integrity_verified": true
     }
   },
@@ -22,7 +22,7 @@
     "engine": {
       "name": "sentinel",
       "version": "0.2.0",
-      "build_sha256": "d012d031290ee7e48f8906fb71216dc01c62cb0bd2dc9feeb3ab81ac19961506"
+      "build_sha256": "ed6f4bcb8c0ad7e6ef63f07a0aad92e382379bd04f02a53fb9eb8688f38a1eb9"
     },
     "protocol_profile": {
       "id": "mcp-2026-07-28",
@@ -50,14 +50,14 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "6b2c11d4d348cace9c652636d602713c377ba59d868e013de69f3a9046d61244",
+          "sha256": "a03f722d21ce1cc79b99047c73349dcf5728d5806bc84d5ca5dfc0587c0f75ea",
           "artifact_path": "package/package.json",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
         "name": "@modelcontextprotocol/server-filesystem",
-        "version": "2026.7.10",
+        "version": "2.5.0",
         "mcpName": "io.github.modelcontextprotocol/server-filesystem",
         "description": "MCP server for filesystem access",
         "bin": {
@@ -67,7 +67,17 @@
           "build": "tsc && shx chmod +x dist/*.js",
           "prepare": "npm run build",
           "watch": "tsc --watch",
-          "test": "vitest run --coverage"
+          "test": "vitest run",
+          "format": "prettier --write \"**/*.{ts,mts,cts,js,mjs,cjs}\" --ignore-path ../../.prettierignore",
+          "format:check": "prettier --check \"**/*.{ts,mts,cts,js,mjs,cjs}\" --ignore-path ../../.prettierignore",
+          "lint": "eslint . --max-warnings 0",
+          "typecheck": "tsc -p tsconfig.test.json",
+          "coverage": "vitest run --coverage",
+          "check": "npm run format:check && npm run lint && npm run typecheck && npm run build",
+          "validate": "npm run check && npm run test"
+        },
+        "engines": {
+          "node": ">=24"
         }
       }
     },
@@ -77,55 +87,109 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "c17c1da371c8089cff2206cce3001194d8276bae2b5ac1e2b425b6612068e3ba",
+          "sha256": "09d892ffaffba5e8ad1508b9294802e2a48471fbb2a2249bd139f1cd98e48366",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
-        "entry_count": 7,
-        "regular_file_bytes": 69088,
+        "entry_count": 16,
+        "regular_file_bytes": 332430,
         "entries": [
+          {
+            "path": "package/dist/allowed-directories.js",
+            "type": "file",
+            "size": 3360,
+            "sha256": "aba75864d20452b0f08e63e1a3e193eecd814bc66a3ddfffef9e756ec3f6e8a0"
+          },
+          {
+            "path": "package/dist/confirm-delete.js",
+            "type": "file",
+            "size": 8453,
+            "sha256": "1f6425f2500ecb8649f8275c001c284252061dd2356c94e2b15d7c0c4340807b"
+          },
+          {
+            "path": "package/dist/file-resources.js",
+            "type": "file",
+            "size": 8174,
+            "sha256": "60e2787929d8c67ebd5e849be7bc0f8e31bdaa536df66202f2d0620b3f6672b7"
+          },
+          {
+            "path": "package/dist/http.js",
+            "type": "file",
+            "size": 3987,
+            "sha256": "f4b5488baa8bb049e56bddee3fefc9af02d7f2552ffc2e0b6379df8ab19d2719"
+          },
           {
             "path": "package/dist/index.js",
             "type": "file",
-            "size": 28217,
-            "sha256": "ac12c0307497ebd1c8e0b0fe4b057165cded007cd7c7afc9aeaa68fefe68eb15"
+            "size": 15282,
+            "sha256": "0b75a8b03c8bb8a9c3d7991a879f2d402f63d630c80072628f91c08d8d610eab"
           },
           {
             "path": "package/dist/lib.js",
             "type": "file",
-            "size": 14315,
-            "sha256": "e2f5648317613530f60b582b8b0ed10c1beddc10c2d0926213300d827f27208e"
+            "size": 77134,
+            "sha256": "ddd4d44d3d69e8429a4f11741c1af9ef7548c1664b7d82df70c837c95e06c653"
           },
           {
             "path": "package/dist/path-utils.js",
             "type": "file",
-            "size": 4655,
-            "sha256": "2129214ece0aa7ee51a0e7d615bfdd9266c7284d8d5ecf02aff07d0a2c3dacd1"
+            "size": 9775,
+            "sha256": "a50753915080c7e09c54f7ac46f06c49bcd0c940aac2ab9ebfd172ab5291428a"
           },
           {
             "path": "package/dist/path-validation.js",
             "type": "file",
-            "size": 2904,
-            "sha256": "c2d5481e236814c3a4f32c74580f03fb19b25ff7d0b743cf9d51555c9399d9b6"
+            "size": 9021,
+            "sha256": "8526d7e173165c71503cd3c533c8ef1ed97ec01ce8589a61e6c8f25ed87de537"
+          },
+          {
+            "path": "package/dist/pinned-directory.js",
+            "type": "file",
+            "size": 56047,
+            "sha256": "6bc00a600cf2db28bb84e6586653b96fd1525cbabc362b11a95ea765625b25c8"
+          },
+          {
+            "path": "package/dist/read-only-directories.js",
+            "type": "file",
+            "size": 16458,
+            "sha256": "088b6b88dc03308f00190edc5d4410f9aa7bd3cca0c552fc87e0cb5a805ca099"
           },
           {
             "path": "package/dist/roots-utils.js",
             "type": "file",
-            "size": 2760,
-            "sha256": "4074f48adb2a22d9d07792cbe0d8b8f59c63e499ef7b9722066fbb8d3d4d74b0"
+            "size": 3910,
+            "sha256": "279b6c454aae589403e0cbe83c3e29f640cad2648f3a0b7cf0ee63e765051067"
+          },
+          {
+            "path": "package/dist/server.js",
+            "type": "file",
+            "size": 54101,
+            "sha256": "18166c7a34fb0ae8c66378c0bd22baa432eb7e8af53c8c42aaaced15afda4043"
+          },
+          {
+            "path": "package/dist/version.js",
+            "type": "file",
+            "size": 1415,
+            "sha256": "044a3819acfb25e8038eb742845502eb255fa719aaa158b4befad5a58a44854d"
+          },
+          {
+            "path": "package/LICENSE",
+            "type": "file",
+            "size": 12227,
+            "sha256": "0382b0057770ca05e9c350a50aa3b1c1fea84da0bc81d723bf00b9aa841be58a"
           },
           {
             "path": "package/package.json",
             "type": "file",
-            "size": 1169,
-            "sha256": "6b2c11d4d348cace9c652636d602713c377ba59d868e013de69f3a9046d61244"
+            "size": 1735,
+            "sha256": "a03f722d21ce1cc79b99047c73349dcf5728d5806bc84d5ca5dfc0587c0f75ea"
           },
           {
             "path": "package/README.md",
             "type": "file",
-            "size": 15068,
-            "sha256": "df276d57efc04b85fa1e8163fe1aa3d5b11d5b2a7de5ec51ba083e5cb04019cd"
+            "size": 51351,
+            "sha256": "752053279378879ebd929d11560bd3fc8a935a0c90a8d4d3a4b16e2f7d80a963"
           }
         ]
       }
@@ -136,16 +200,16 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "8a015aa91b18d86178c19d679fe20de37e0467d41c0e2e9d01fa2b38ff9ed2d4",
+          "sha256": "1a5af34ffa4dbc3d20617e61170e022d68b97037de1d203f760be7af6d470fbb",
           "capture_kind": "registry_metadata"
         }
       ],
       "data": {
-        "metadata_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem/2026.7.10",
+        "metadata_url": "https://registry.npmjs.org/%40modelcontextprotocol%2Fserver-filesystem/2.5.0",
         "requested_package": "@modelcontextprotocol/server-filesystem",
-        "requested_version": "2026.7.10",
-        "tarball_url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2026.7.10.tgz",
-        "integrity_claim": "sha512-Mmjg4anFBD5OzbPnGJOA0jPPN8645ERhQk38HQLpSenx1ox9bfdPkmAzUnNjeQtqQGFLtKe13J20RtLBmUKMZA==",
+        "requested_version": "2.5.0",
+        "tarball_url": "https://registry.npmjs.org/@modelcontextprotocol/server-filesystem/-/server-filesystem-2.5.0.tgz",
+        "integrity_claim": "sha512-9G1lYOkaOFKsEOy5Uqewkk/343GcPCcRJdJ+dzGq7jqmre3U0zLdvgyXoe9MNIZb9cAOGFaMPin5vQBD0r+2AQ==",
         "integrity_verified": true
       }
     },
@@ -155,32 +219,33 @@
       "coverage": "declared",
       "evidence": [
         {
-          "sha256": "6b2c11d4d348cace9c652636d602713c377ba59d868e013de69f3a9046d61244",
+          "sha256": "a03f722d21ce1cc79b99047c73349dcf5728d5806bc84d5ca5dfc0587c0f75ea",
           "artifact_path": "package/package.json",
           "capture_kind": "artifact_file"
         }
       ],
       "data": {
         "dependencies": {
-          "@modelcontextprotocol/sdk": "^1.29.0",
-          "diff": "^8.0.3",
-          "glob": "^10.5.0",
-          "minimatch": "^10.0.1"
+          "@modelcontextprotocol/node": "^2.1.1",
+          "@modelcontextprotocol/server": "^2.3.1",
+          "diff": "^9.0.0",
+          "minimatch": "^11.0.8",
+          "zod": "^4.2.0"
         }
       }
     },
     {
-      "id": "observation:filesystem-api-5c3564fe26ad8c49",
+      "id": "observation:filesystem-api-6b2d5cfbc37a9954",
       "kind": "code_indicator",
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "ac12c0307497ebd1c8e0b0fe4b057165cded007cd7c7afc9aeaa68fefe68eb15",
-          "artifact_path": "package/dist/index.js",
+          "sha256": "ddd4d44d3d69e8429a4f11741c1af9ef7548c1664b7d82df70c837c95e06c653",
+          "artifact_path": "package/dist/lib.js",
           "capture_kind": "artifact_file",
           "byte_range": [
-            5790,
-            5807
+            3978,
+            3986
           ]
         }
       ],
@@ -190,17 +255,17 @@
       }
     },
     {
-      "id": "observation:filesystem-api-fa1b3d47540fb889",
+      "id": "observation:filesystem-api-76bc6b3530b3befd",
       "kind": "code_indicator",
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "e2f5648317613530f60b582b8b0ed10c1beddc10c2d0926213300d827f27208e",
-          "artifact_path": "package/dist/lib.js",
+          "sha256": "6bc00a600cf2db28bb84e6586653b96fd1525cbabc362b11a95ea765625b25c8",
+          "artifact_path": "package/dist/pinned-directory.js",
           "capture_kind": "artifact_file",
           "byte_range": [
-            5156,
-            5165
+            4766,
+            4776
           ]
         }
       ],
@@ -215,7 +280,7 @@
       "coverage": "inferred",
       "evidence": [
         {
-          "sha256": "c17c1da371c8089cff2206cce3001194d8276bae2b5ac1e2b425b6612068e3ba",
+          "sha256": "09d892ffaffba5e8ad1508b9294802e2a48471fbb2a2249bd139f1cd98e48366",
           "capture_kind": "artifact_file"
         }
       ],
@@ -224,241 +289,254 @@
         "complete": true,
         "incompleteness": [],
         "scanned_files": [
+          "package/dist/allowed-directories.js",
+          "package/dist/confirm-delete.js",
+          "package/dist/file-resources.js",
+          "package/dist/http.js",
           "package/dist/index.js",
           "package/dist/lib.js",
           "package/dist/path-utils.js",
           "package/dist/path-validation.js",
-          "package/dist/roots-utils.js"
+          "package/dist/pinned-directory.js",
+          "package/dist/read-only-directories.js",
+          "package/dist/roots-utils.js",
+          "package/dist/server.js",
+          "package/dist/version.js"
         ],
         "tools": [
           {
+            "name": "append_file",
+            "discovery": "registration",
+            "artifact_path": "package/dist/server.js",
+            "byte_range": [
+              23436,
+              24599
+            ],
+            "description_sha256": "9b80f23f6acecf2695a3615b0c7ec25fd09a967105e97c5fff5bcb1f385af818",
+            "description_repr": "source_text",
+            "input_schema_sha256": "1954af50a11c8982bd8f98051c66a3dacbbe80a71c5a731e00ff1d8ab1a3ae3e",
+            "input_schema_repr": "source_text"
+          },
+          {
+            "name": "copy_file",
+            "discovery": "registration",
+            "artifact_path": "package/dist/server.js",
+            "byte_range": [
+              37881,
+              39161
+            ],
+            "description_sha256": "07d47421278799ac934ee6376fcdcf1ac0c1399d109bb277ff348aa73a5dd43f",
+            "description_repr": "source_text",
+            "input_schema_sha256": "ed94645021594ec34eff56d3cea24ca638159ae055889ef96bf1767c7538563b",
+            "input_schema_repr": "source_text"
+          },
+          {
             "name": "create_directory",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              13980,
-              14926
+              26310,
+              27471
             ],
             "description_sha256": "41f9575cfbbca24813a25f60548cfa0c0cdfb9ad334c92691cc4c2510af5b9e3",
             "description_repr": "source_text",
-            "input_schema_sha256": "ad5a9636e33a7dcf4cf8b706cb05a5c5b944ffe5cf17cf09b60d9c8afe35519c",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "path"
-            ]
+            "input_schema_sha256": "97bd1f2f11c8c3e0c03a78b52278357bbdf8f70f93024eebbf635dffe2581a4e",
+            "input_schema_repr": "source_text"
+          },
+          {
+            "name": "delete_directory",
+            "discovery": "registration",
+            "artifact_path": "package/dist/server.js",
+            "byte_range": [
+              41095,
+              42024
+            ],
+            "description_sha256": "7f5c7d961e0b29fc625627b03e0f2e1d5ac1ea9a152f3a8daa61657e0c91dc53",
+            "description_repr": "source_text",
+            "input_schema_sha256": "f42cc6be493931a863f4ab5514c10ea4abf4f83f27a573c8e97dbea26979900d",
+            "input_schema_repr": "source_text"
+          },
+          {
+            "name": "delete_file",
+            "discovery": "registration",
+            "artifact_path": "package/dist/server.js",
+            "byte_range": [
+              40224,
+              41089
+            ],
+            "description_sha256": "f205889f8c389abd6c05d4c1d02c2e50e506537a67e5b21e1f5f314881ee114c",
+            "description_repr": "source_text",
+            "input_schema_sha256": "91903dbbfe9239a8d56f317ab5c05bcf7b3ab3dd97a78e3cc87ad55832c58911",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "directory_tree",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              18656,
-              21118
+              33567,
+              36520
             ],
-            "description_sha256": "2a313b366110172f66fc0c55e8c4a95e2a42fe3b5f212da1275c161e6f9f4444",
+            "description_sha256": "6494674ce47328915d8c0cc8e8c3211fcda1534cdcb7f57281813452324a8500",
             "description_repr": "source_text",
-            "input_schema_sha256": "07525ce8aa102099347495a5b6aa088d8dcfce1993525ebf73f768bb6933868e",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "excludePatterns",
-              "path"
-            ]
+            "input_schema_sha256": "7f6d7884a8a08a093ffbc7eafcc628d4fb0299cc7cc145af81de85315dc70580",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "edit_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              12916,
-              13978
+              24605,
+              26304
             ],
-            "description_sha256": "7d0ab093914fe29e5f31840e8b79351595959f9568fead0a12e3868ad9c83864",
+            "description_sha256": "20be55202f877872a61ecf8346d3f10b8602fa51557b44673fc9eda816a0d50d",
             "description_repr": "source_text",
-            "input_schema_sha256": "eae15dc4bfcc55830bbc1cdcabdb572a599d7bacdbf660a60615b165ac930ad2",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "dryRun",
-              "edits",
-              "path"
-            ]
+            "input_schema_sha256": "d7de7a42aa04545a65314f69ba7cfd692276794f48a45403bf411b2c17c23f06",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "get_file_info",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              23451,
-              24372
+              45093,
+              46266
             ],
-            "description_sha256": "38f9c18bc6ae856264acc674a1e7a53f837342bb34fe8fa07086c0e0beaf9f1b",
+            "description_sha256": "3589cfa4bb54441a51a41fb7815959c8b2aead877776e9a689c32305574f0b5d",
             "description_repr": "source_text",
-            "input_schema_sha256": "ad5a9636e33a7dcf4cf8b706cb05a5c5b944ffe5cf17cf09b60d9c8afe35519c",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "path"
-            ]
+            "input_schema_sha256": "baf3921efff65aac5889103fe3227ae9f05d3c687f6ae23e77f81ce33264ce45",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "list_allowed_directories",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              24374,
-              25099
+              46272,
+              47516
             ],
             "description_sha256": "7511f1d76c37638756c818ce1264d2f88fa1e96c352acf0abe031249a8a305b5",
             "description_repr": "source_text",
-            "input_schema_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
-            "input_schema_repr": "json_literal",
-            "input_schema_properties": []
+            "input_schema_sha256": "eabe566b12edccb13a42cec6f8adf3748c772a69f9f14bfa9c471fef1399f9cf",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "list_directory",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              14928,
-              15932
+              27477,
+              29404
             ],
-            "description_sha256": "1514d8174175c7fb2cb094f8beac60eec2d7d1159f9b782fdd4d9bb267ac8b78",
+            "description_sha256": "0136df83732f89b5cb6bbb135bfda16c77de5824050a0de33df02a8fe40b23b0",
             "description_repr": "source_text",
-            "input_schema_sha256": "ad5a9636e33a7dcf4cf8b706cb05a5c5b944ffe5cf17cf09b60d9c8afe35519c",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "path"
-            ]
+            "input_schema_sha256": "d08ab695a79df5767e8b2c6afe80d6d50321e9ade44aa8b24f5f82b0a1c1df87",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "list_directory_with_sizes",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              15934,
-              18654
+              29410,
+              33561
             ],
-            "description_sha256": "2624bece083bad8f7ec5110acd23b84149eb7183d14ba08bac5d228f632e5ad8",
+            "description_sha256": "c6b7786e83cbf90b32c7b07c94a3c92fcd8deb44209a52fd60d0042b5d2c136c",
             "description_repr": "source_text",
-            "input_schema_sha256": "1bd69c37106c8a198a559767fd3e1c6d7c70ef5f89ebad62481c838f5d789607",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "path",
-              "sortBy"
-            ]
+            "input_schema_sha256": "bf5409b6aeeb196c716c2b2c3b872fe797deab1906950a47edbf824c0f66df23",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "move_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              21120,
-              22227
+              36526,
+              37875
             ],
             "description_sha256": "373b0c53f89e7ce84cebe79b100275a67c065a9b65dafcc9989d01323ca4c028",
             "description_repr": "source_text",
-            "input_schema_sha256": "34caafd6472953c59720d4565cf17fb1ba35f4ffd402d258888842b9863458d6",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "destination",
-              "source"
-            ]
+            "input_schema_sha256": "e866b33c90d7571ae23757cbfbe151364cc5ca15bd5ef0f0141ae9847321246c",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "read_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              6806,
-              7159
+              16199,
+              16718
             ],
-            "description_sha256": "7abf56a4c306cf50c1ad1b4568b4d5f28086f068b4052f81aff20e72c0b92d47",
+            "description_sha256": "da532979a4f5885e27cec3aa62db195434b7dd075704bd5b953e0a1cfce4d6cb",
             "description_repr": "string_literal",
-            "input_schema_sha256": "5c1162dee31ebebcffe7fbf82f0a2df98696d112db4d3e9f756a2ba779f4fae8",
+            "input_schema_sha256": "6795c6230cba6c7767c9b44ddd2f172dc61b91fff3027618e9720be23e1d057e",
             "input_schema_repr": "source_text"
           },
           {
             "name": "read_media_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              8176,
-              10621
+              17909,
+              20829
             ],
-            "description_sha256": "3a9bd15bc12b0187826eb13b29cd784209b2d57480ecda7f1071a8dedc31205e",
+            "description_sha256": "f85877d61d5ba8c57ceb15405d27cf0e3aefedb8e858b918f1e3da6154ce747d",
             "description_repr": "source_text",
-            "input_schema_sha256": "ad5a9636e33a7dcf4cf8b706cb05a5c5b944ffe5cf17cf09b60d9c8afe35519c",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "path"
-            ]
+            "input_schema_sha256": "fe764266a8306bdcd4a600788ab226e76c8f6ebc3fd7e554d9ab5f8eabe4f096",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "read_multiple_files",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              10623,
-              12053
+              20835,
+              22375
             ],
             "description_sha256": "64d353a4e882c9b9266f208da3171ea169b984e9a9e4e150ecb40daeb6efe086",
             "description_repr": "source_text",
-            "input_schema_sha256": "8a5597f973c6c15fcea0d32f2a2520364e7ef42e9f3a18829fdf3553b206ffc0",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "paths"
-            ]
+            "input_schema_sha256": "5597b7913856b24b0d962c6cb331a4dfd09c2e01f33ce0c8ecaf4b2f95f4f266",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "read_text_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              7161,
-              8174
+              16724,
+              17903
             ],
-            "description_sha256": "cd1ed46753c771d071bb574aacffbb39ee58b840d30df914763c6ced9a0beccd",
+            "description_sha256": "07be8a4386192a804d178f110f158396086c212a72a26c6c5d7527c83ac9bab1",
             "description_repr": "source_text",
-            "input_schema_sha256": "93567c2bba4d24799341343ca9c9aff5c83d6968ad2d9cc6bd1fa64f5587b3c9",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "head",
-              "path",
-              "tail"
-            ]
+            "input_schema_sha256": "6795c6230cba6c7767c9b44ddd2f172dc61b91fff3027618e9720be23e1d057e",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "search_files",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              22229,
-              23449
+              42030,
+              45087
             ],
-            "description_sha256": "3e69d5733647514efb5f3e516bf693224876f336f491bae5750ac23e4c619306",
+            "description_sha256": "1e0b3e2580776fa81f7167155efad100cfe57eff0c15d1bea0dd8965a184b3b7",
             "description_repr": "source_text",
-            "input_schema_sha256": "e5ba6dad517a96c916877fc25f72ab73b2970138197f38b6846d4ade30a5a932",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "excludePatterns",
-              "path",
-              "pattern"
-            ]
+            "input_schema_sha256": "2bbeebf94ffadbbf16d4e1faf7e638cbd2cc440b6bc5597c12e76c9f575539af",
+            "input_schema_repr": "source_text"
           },
           {
             "name": "write_file",
             "discovery": "registration",
-            "artifact_path": "package/dist/index.js",
+            "artifact_path": "package/dist/server.js",
             "byte_range": [
-              12055,
-              12914
+              22381,
+              23430
             ],
             "description_sha256": "7bc4fff4830da21f34c4a3dd3bf1f16c58988c995dfa0c8554fbe62be1500c1e",
             "description_repr": "source_text",
-            "input_schema_sha256": "65f776c0cd49e87793b4a30a80ae6a63975cec98188665e252cc37a224019c57",
-            "input_schema_repr": "source_text",
-            "input_schema_properties": [
-              "content",
-              "path"
-            ]
+            "input_schema_sha256": "2ca36577c42a793c81c0b03a6293776410f154a5348fb4bee79b6cd4c53ecb74",
+            "input_schema_repr": "source_text"
           }
         ]
       }
